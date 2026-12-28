@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castillo: pruebas de estilo</title>
+<meta name="description" content="Prueba visual de un juego de castillo en pixel art isométrico: 8 estilos que se combinan con 4 tipos de pixel art, en 3 vistas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%238fa3b8' d='M2 4h2v2h2V4h4v2h2V4h2v10H2z'/%3E%3Cpath fill='%23503020' d='M6 10h4v4H6z'/%3E%3Cpath fill='%23d84040' d='M7 1h4v2H7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="cab">
+  <h1>Castillo <span>pruebas de estilo</span></h1>
+  <nav class="modos" aria-label="Modo">
+    <button data-modo="ver">Ver</button>
+    <button data-modo="comparar">Comparar</button>
+    <button data-modo="todos">Ver todos</button>
+    <button data-modo="seleccion">Mi selección <b id="nfav"></b></button>
+  </nav>
+</header>
+
+<div class="mandos" id="mandos">
+  <div class="grupo" role="group" aria-label="Vista" id="vistas">
+    <button data-vista="combate">Combate</button>
+    <button data-vista="castillo">Castillo</button>
+    <button data-vista="tecnologias">Tecnologías</button>
+  </div>
+  <div class="grupo fino" role="group" aria-label="Ambiente" id="ambientes"></div>
+</div>
+
+<main>
+  <section id="m-ver" class="modo ver">
+    <div class="col">
+      <div class="escena" id="escena-a" tabindex="0" role="img" aria-label="Escena del juego"><canvas></canvas><p class="carga">Dibujando…</p><button class="cierra" data-ac="cierra">Cerrar</button></div>
+      <div class="bajo">
+        <p id="ayuda"></p>
+        <div class="acciones">
+          <button data-ac="pausa">Pausar</button>
+          <button data-ac="reiniciar">Reiniciar</button>
+          <button data-ac="zoom">Zoom 1×</button>
+          <button data-ac="guardar">Guardar imagen</button>
+          <button data-ac="completa">Pantalla completa</button>
+        </div>
+      </div>
+      <div class="tira" id="tira"></div>
+    </div>
+    <aside id="ficha"></aside>
+  </section>
+
+  <section id="m-comparar" class="modo" hidden>
+    <div class="dos">
+      <div><div class="elige"><label>Estilo <select id="sel-b"></select></label><label>Pixel art <select id="tip-b"></select></label></div><div class="escena" id="escena-b" tabindex="0" role="img" aria-label="Escena izquierda"><canvas></canvas><p class="carga">Dibujando…</p></div><p class="datos" id="datos-b"></p></div>
+      <div><div class="elige"><label>Estilo <select id="sel-c"></select></label><label>Pixel art <select id="tip-c"></select></label></div><div class="escena" id="escena-c" tabindex="0" role="img" aria-label="Escena derecha"><canvas></canvas><p class="carga">Dibujando…</p></div><p class="datos" id="datos-c"></p></div>
+    </div>
+  </section>
+
+  <section id="m-todos" class="modo" hidden></section>
+  <section id="m-seleccion" class="modo" hidden></section>
+</main>
+<p id="aviso" role="status" aria-live="polite"></p>
+
+<script src="js/motor.js"></script>
+<script src="js/texturas.js"></script>
+<script src="js/lienzo.js"></script>
+<script src="js/figuras.js"></script>
+<script src="js/construcciones.js"></script>
+<script src="js/estilos.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/interfaz.js"></script>
+<script src="js/iconos.js"></script>
+<script src="js/combate.js"></script>
+<script src="js/castillo.js"></script>
+<script src="js/tecnologias.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
